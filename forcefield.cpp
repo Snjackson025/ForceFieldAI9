@@ -6,6 +6,9 @@
 // Parallel Field Evaluation, and Spatial Hashing
 // ============================================================
 
+#define VOICE_AGENT_IMPLEMENTATION
+#include "VoiceAgent/VoiceAgent.h"
+
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -1265,6 +1268,7 @@ public:
 };
 
 int main(int argc, char** argv) {
+    { int va = voice_agent::Main(argc, argv); if (va >= 0) return va; }
     if (argc > 1 &&
         (std::string(argv[1]) == "chat" ||
          std::string(argv[1]) == "talk")) {

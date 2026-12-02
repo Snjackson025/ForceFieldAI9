@@ -1,8 +1,12 @@
+#define VOICE_AGENT_IMPLEMENTATION
+#include "VoiceAgent/VoiceAgent.h"
+
 #include <iostream>
 #include "ForceFieldAI.h"
 
-int main()
+int main(int argc, char** argv)
 {
+    { int va = voice_agent::Main(argc, argv); if (va >= 0) return va; }
     try
     {
         ForceFieldAI ai(5.0);
